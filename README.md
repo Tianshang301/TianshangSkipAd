@@ -1,21 +1,21 @@
 # TianshangSkipAd
 
 <p align="center">
-  <a href="https://github.com/tianshangskipad/TianshangSkipAd/releases">
-    <img src="https://img.shields.io/github/v/release/tianshangskipad/TianshangSkipAd?include_prereleases&label=Release" alt="Release">
+  <a href="https://github.com/Tianshang301/TianshangSkipAd/releases">
+    <img src="https://img.shields.io/github/v/release/Tianshang301/TianshangSkipAd?include_prereleases&label=Release" alt="Release">
   </a>
-  <a href="https://github.com/tianshangskipad/TianshangSkipAd/releases">
-    <img src="https://img.shields.io/github/downloads/tianshangskipad/TianshangSkipAd/total" alt="Downloads">
+  <a href="https://github.com/Tianshang301/TianshangSkipAd/releases">
+    <img src="https://img.shields.io/github/downloads/Tianshang301/TianshangSkipAd/total" alt="Downloads">
   </a>
-  <a href="https://github.com/tianshangskipad/TianshangSkipAd/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/tianshangskipad/TianshangSkipAd" alt="License">
+  <a href="https://github.com/Tianshang301/TianshangSkipAd/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/Tianshang301/TianshangSkipAd" alt="License">
   </a>
   <a href="https://android-studio.google.cn/">
     <img src="https://img.shields.io/badge/platform-Android-brightgreen" alt="Platform">
   </a>
 </p>
 
-> An Android Accessibility Service that automatically skips ads on any app
+> An Android Accessibility Service that automatically skips ads during app startup
 
 ## Languages
 
@@ -31,30 +31,46 @@ Select your language / 选择语言 / 言語を選択:
 
 ### Features
 
-- 🎯 **Smart Ad Detection** - Uses confidence scoring system to accurately identify skip buttons
-- 🛡️ **Low Misclick Rate** - Multi-factor validation prevents clicking normal buttons
-- ⚡ **Fast Response** - Detects and clicks within 500ms
-- 🔒 **Privacy First** - All processing is done locally, no data is collected or uploaded
-- 🎛️ **Adjustable Threshold** - User can configure confidence threshold
+- 🎯 **Simple & Reliable** - Only detects skip keywords and clicks directly
+- ⚡ **Startup Window Detection** - Only detects during app startup (2 seconds)
+- 🛡️ **Low Misclick Rate** - Minimal keywords reduce false positives
+- 🔒 **Privacy First** - All processing is done locally
+- 📱 **Minimal Battery Usage** - Only runs during app startup
 
 ### How It Works
 
-The app uses Android Accessibility Service to monitor screen changes and automatically click "skip" buttons when detected. The confidence scoring system evaluates:
+The service monitors app launches and detects skip buttons only during a **2-second startup window**:
 
-| Feature | Score |
-|---------|-------|
-| Strict text match ("跳过"/"SKIP") | +40 |
-| Text contains "跳过" | +20 |
-| Button at screen edge | +15 |
-| Small button size | +10 |
-| Countdown text detected | +30 |
-| Has normal action buttons | -50 |
+```
+1. Listen for TYPE_WINDOW_STATE_CHANGED (app switch detected)
+2. Start 2-second detection window
+3. After 300ms delay, search for skip buttons
+4. If found → click → close window
+5. If not found → retry up to 3 times (500ms interval)
+6. After 2 seconds → stop detection completely
+```
 
-Only buttons with score ≥ threshold (default: 60) will be clicked.
+### Supported Keywords
+
+The service detects these keywords and clicks automatically:
+
+| Keyword | Language |
+|---------|----------|
+| 跳过 | Chinese (Simplified) |
+| 跳過 | Chinese (Traditional) |
+| SKIP | English |
+| skip | English |
+
+### Why This Design
+
+- **Minimal keywords** = fewer false positives
+- **Startup window only** = won't click normal UI buttons
+- **Simple logic** = fast and reliable
+- **No scoring system** = direct click when matched
 
 ### Installation
 
-1. Download the latest APK from [Releases](https://github.com/tianshangskipad/TianshangSkipAd/releases)
+1. Download the latest APK from [Releases](https://github.com/Tianshang301/TianshangSkipAd/releases)
 2. Install on your Android device
 3. Open app → Grant Accessibility permission
 4. Enable the service in system settings
@@ -63,30 +79,19 @@ Only buttons with score ≥ threshold (default: 60) will be clicked.
 
 ```bash
 # Clone the repository
-git clone https://github.com/tianshangskipad/TianshangSkipAd.git
+git clone https://github.com/Tianshang301/TianshangSkipAd.git
 cd TianshangSkipAd
 
 # Build debug APK
 ./gradlew assembleDebug
-
-# Build release APK (requires signing)
-./gradlew assembleRelease
 ```
 
-### Configuration
+### Usage Notes
 
-The service can be controlled programmatically:
-
-```kotlin
-// Enable/disable the service
-service.setEnabled(true)
-
-// Set confidence threshold (0-100)
-service.setThreshold(60)
-
-// Get current threshold
-val threshold = service.getThreshold()
-```
+- The service only activates when you switch to another app
+- Detection runs for 2 seconds after each app launch
+- If a skip button is found, it will be clicked automatically
+- No configuration needed - works out of the box
 
 ### License
 
@@ -98,30 +103,46 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### 功能特点
 
-- 🎯 **智能广告检测** - 使用置信度评分系统精准识别跳过按钮
-- 🛡️ **低误点率** - 多重验证防止误点正常按钮
-- ⚡ **快速响应** - 500ms内检测并点击
-- 🔒 **隐私优先** - 所有处理在本地完成，不收集不上传数据
-- 🎛️ **可调阈值** - 用户可配置置信度阈值
+- 🎯 **简单可靠** - 只检测跳过关键词并直接点击
+- ⚡ **启动窗口检测** - 仅在应用启动时检测（2秒）
+- 🛡️ **低误点率** - 极简关键词减少误点
+- 🔒 **隐私优先** - 所有处理在本地完成
+- 📱 **极低耗电** - 仅在应用启动时运行
 
 ### 工作原理
 
-应用使用Android无障碍服务监听屏幕变化，在检测到"跳过"按钮时自动点击。置信度评分系统评估：
+服务监听应用启动，在**2秒启动窗口**内检测跳过按钮：
 
-| 特征 | 分数 |
-|---------|-------|
-| 严格文本匹配("跳过"/"SKIP") | +40 |
-| 文本包含"跳过" | +20 |
-| 按钮在屏幕边缘 | +15 |
-| 小尺寸按钮 | +10 |
-| 检测到倒计时文本 | +30 |
-| 存在正常操作按钮 | -50 |
+```
+1. 监听 TYPE_WINDOW_STATE_CHANGED（检测到应用切换）
+2. 启动2秒检测窗口
+3. 延迟300ms后搜索跳过按钮
+4. 找到 → 点击 → 关闭窗口
+5. 未找到 → 重试最多3次（间隔500ms）
+6. 2秒后 → 停止检测
+```
 
-只有分数≥阈值(默认:60)的按钮才会被点击。
+### 支持的关键词
+
+服务检测以下关键词并自动点击：
+
+| 关键词 | 语言 |
+|--------|------|
+| 跳过 | 简体中文 |
+| 跳過 | 繁体中文 |
+| SKIP | 英文 |
+| skip | 英文 |
+
+### 为什么这样设计
+
+- **极简关键词** = 减少误点
+- **仅在启动窗口** = 不会点击正常UI按钮
+- **简单逻辑** = 快速可靠
+- **无评分系统** = 匹配即点击
 
 ### 安装
 
-1. 从 [Releases](https://github.com/tianshangskipad/TianshangSkipAd/releases) 下载最新APK
+1. 从 [Releases](https://github.com/Tianshang301/TianshangSkipAd/releases) 下载最新APK
 2. 安装到Android设备
 3. 打开应用 → 授予无障碍权限
 4. 在系统设置中启用服务
@@ -130,30 +151,19 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ```bash
 # 克隆仓库
-git clone https://github.com/tianshangskipad/TianshangSkipAd.git
+git clone https://github.com/Tianshang301/TianshangSkipAd.git
 cd TianshangSkipAd
 
 # 构建调试版APK
 ./gradlew assembleDebug
-
-# 构建发布版APK(需要签名)
-./gradlew assembleRelease
 ```
 
-### 配置
+### 使用说明
 
-服务可通过代码控制:
-
-```kotlin
-# 启用/禁用服务
-service.setEnabled(true)
-
-# 设置置信度阈值(0-100)
-service.setThreshold(60)
-
-# 获取当前阈值
-val threshold = service.getThreshold()
-```
+- 服务仅在切换到其他应用时激活
+- 每次应用启动后检测运行2秒
+- 如果找到跳过按钮，会自动点击
+- 无需配置 - 打开即用
 
 ### 许可证
 
@@ -165,30 +175,46 @@ val threshold = service.getThreshold()
 
 ### 機能
 
-- 🎯 **スマート広告検出** - 信頼度スコアシステムでスキップボタンを正確に識別
-- 🛡️ **低誤クリック率** - 多要素検証で通常のボタンを誤クリック防止
-- ⚡ **高速応答** - 500ms以内で検出とクリック
-- 🔒 **プライバシー優先** - 全ての処理はローカルで行い、データ収集やアップロードなし
-- 🎛️ **調整可能な閾値** - ユーザーが信頼度閾値を構成可能
+- 🎯 **シンプルで信頼性が高い** - スキップキーワードを検出して直接クリック
+- ⚡ **起動ウィンドウ検出** - アプリ起動時のみ検出（2秒）
+- 🛡️ **低誤クリック率** - 最小限のキーワードで誤クリックを低減
+- 🔒 **プライバシー優先** - 全ての処理はローカルで実行
+- 📱 **最小限のバッテリー使用** - アプリ起動時のみ実行
 
 ### 動作原理
 
-Androidアクセシビリティサービスを使用して画面の変更を監視し、「スキップ」ボタンを検出すると自動的にクリックします。信頼度スコアシステム评估：
+サービスはアプリの起動を監視し、**2秒の起動ウィンドウ**内でスキップボタンを検出：
 
-| 機能 | スコア |
-|---------|-------|
-| 完全テキスト一致("跳过"/"SKIP") | +40 |
-| テキストが"跳过"を含む | +20 |
-| ボタンが画面端にある | +15 |
-| 小さいボタンサイズ | +10 |
-| カウントダウンテキスト検出 | +30 |
-| 通常のアクションボタンがある | -50 |
+```
+1. TYPE_WINDOW_STATE_CHANGEDを監視（アプリを切り替えたことを検出）
+2. 2秒の検出ウィンドウを開始
+3. 300ms遅延後、スキップボタンを検索
+4. 見つかれば → Click → ウィンドウを終了
+5. 見つからなければ → 最大3回リトライ（500ms間隔）
+6. 2秒後 → 検出を完全に停止
+```
 
-スコア≥閾値(デフォルト:60)のボタンのみがクリックされます。
+### 対応キーワード
+
+サービスは以下のキーワードを検出し、自動的にクリックします：
+
+| キーワード | 言語 |
+|-----------|------|
+| 跳过 | 中国語（簡体字） |
+| 跳過 | 中国語（繁体字） |
+| SKIP | 英語 |
+| skip | 英語 |
+
+### この設計にした理由
+
+- **最小限のキーワード** = 誤クリックの低減
+- **起動ウィンドウのみ** = 通常のUIボタンをClickしない
+- **シンプルなロジック** = 高速で信頼性が高い
+- **スコアシステムなし** = 検出したら即座にClick
 
 ### インストール
 
-1. [Releases](https://github.com/tianshangskipad/TianshangSkipAd/releases)から最新のAPKをダウンロード
+1. [Releases](https://github.com/Tianshang301/TianshangSkipAd/releases)から最新のAPKをダウンロード
 2. Androidデバイスにインストール
 3. アプリを開く → アクセシビリティ権限を付与
 4. システム設定でサービスを有効化
@@ -197,30 +223,19 @@ Androidアクセシビリティサービスを使用して画面の変更を監�
 
 ```bash
 # リポジトリをクローン
-git clone https://github.com/tianshangskipad/TianshangSkipAd.git
+git clone https://github.com/Tianshang301/TianshangSkipAd.git
 cd TianshangSkipAd
 
 # デバッグAPKをビルド
 ./gradlew assembleDebug
-
-# リリースAPKをビルド(署名が必要)
-./gradlew assembleRelease
 ```
 
-### 設定
+### 使用上の注意
 
-サービスはプログラムで制御できます：
-
-```kotlin
-# サービスの有効/無効
-service.setEnabled(true)
-
-# 信頼度閾値を設定(0-100)
-service.setThreshold(60)
-
-# 現在の閾値を取得
-val threshold = service.getThreshold()
-```
+- サービスは別のアプリに切り替えたときにだけをアクティブ化
+- アプリ起動後、検出は2秒間実行
+- スキップボタンが見つかれば、自動的にクリック
+- 設定不要 - 箱から出してすぐに使用可能
 
 ### ライセンス
 
