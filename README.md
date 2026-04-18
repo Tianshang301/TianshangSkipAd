@@ -26,22 +26,22 @@
 ## Features
 
 - 🎯 **Simple & Reliable** - Only detects skip keywords and clicks directly
-- ⚡ **Startup Window Detection** - Only detects during app startup (2 seconds)
+- ⚡ **Startup Window Detection** - Only detects during app startup (5 seconds)
 - 🛡️ **Low Misclick Rate** - Minimal keywords reduce false positives
 - 🔒 **Privacy First** - All processing is done locally
 - 📱 **Minimal Battery Usage** - Only runs during app startup
 
 ## How It Works
 
-The service monitors app launches and detects skip buttons only during a **2-second startup window**:
+The service monitors app launches and detects skip buttons only during a **5-second startup window**:
 
 ```
 1. Listen for TYPE_WINDOW_STATE_CHANGED (app switch detected)
-2. Start 2-second detection window
+2. Start 5-second detection window
 3. After 300ms delay, search for skip buttons
 4. If found → click → close window
 5. If not found → retry up to 3 times (500ms interval)
-6. After 2 seconds → stop detection completely
+6. After 5 seconds → stop detection completely
 ```
 
 ## Supported Keywords
