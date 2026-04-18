@@ -59,3 +59,7 @@ lint/tmp/
 # OS specific files
 .DS_Store
 Thumbs.db
+
+# Secrets
+token.txt
+*.pem
